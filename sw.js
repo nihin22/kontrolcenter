@@ -1,6 +1,6 @@
 // Keeps the app working without internet: it saves the app's own files, the fonts and the 3D engine.
 // Your data is never sent anywhere and never passes through here: it lives in the device's localStorage.
-const CACHE = "kontrolcenter-v7";
+const CACHE = "kontrolcenter-v8";
 const FILES = ["./", "index.html", "body3d.js", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))); self.clients.claim(); });
