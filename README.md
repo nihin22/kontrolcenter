@@ -2,9 +2,10 @@
 
 A personal life tracker in Danish that looks like a glowing blue sci-fi control room. Log weight, workouts, sleep, water, mood, tasks, habits, your own counters and countdowns, by tapping or by typing a sentence (for example "trænet bryst 45 min" or "husk at ringe til tandlægen i morgen"), and see statistics over time. There is also a 16:9 TV mode.
 
-- **3D body:** a holographic figure on the front page that you can drag to turn all the way round. The muscle groups you trained in the last days glow amber; tap a muscle to see when you last trained it.
+- **3D body and pet:** an anatomical body (separate muscles, glossy black with blue rims) stands beside a realistic 3D model of your cat or dog. Drag to turn them; the muscle groups you trained in the last days glow amber. Tap the body for your body page (weight, sleep, training, recovery per muscle group; tap a muscle to see when you last trained it), or tap the pet for its page.
+- **Pets:** pick the look that matches your cat or dog (six cats, four dogs). Track today's care, reminders for deworming, flea treatment, vaccination and vet visits, the pet's **weight** over time ("Vej Mia", or type "Mia vejer 4,2"), and its **purchases and costs**: one-off costs such as neutering or an ID chip, and monthly costs such as food and litter, with what they mean for your bank balance.
+- **Money (Liv › Økonomi):** bank and investment accounts (type the new balance when you like, and see the change and return), savings goals with how much to save per month, side hustles (for example casino offers: the balance on each site, "set to payout", money on its way, and everything paid out), and planned purchases such as a sofa, with what is left afterwards.
 - **Life areas (Liv):** areas such as education, career, sport or a hobby, each with projects and their tasks and a progress percentage. An area can instead be a wishlist with prices (for example clothes), showing what is left to buy.
-- **Pets:** a dog or a cat with today's care (meals, walks, litter box, play) and reminders for deworming, flea treatment, vaccination and vet visits, plus a weight curve.
 
 ## Your data stays on your phone
 
@@ -27,9 +28,16 @@ Note: on iPhone the app on the home screen has its own storage, separate from Sa
 
 The app also says this inside itself: a line at the bottom of every page ("Dine data bliver på denne enhed. Intet indsamles.") opens a short privacy statement. The only things fetched from the internet are the fonts (Google Fonts) and the 3D engine (three.js from unpkg.com); those services see an IP address like any website visit, but none of your data.
 
+## Credits
+
+- Anatomical body: human-muscle-rig © 2026 Robin Neubauer, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Adapted from BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (https://dbarchive.biosciencedbc.jp/en/bodyparts3d/). Full notice in `models/body-NOTICE.md`.
+- Cats and dogs: mint.gg (CC0), textures scaled down for phones.
+- 3D engine: three.js (MIT).
+
 ## Files
 
 - `index.html`: the app.
-- `body3d.js`: the 3D body (three.js).
+- `body3d.js`: the 3D scene (three.js).
+- `models/`: the body, its muscle map and the pets.
 - `manifest.webmanifest`, `icon*.png`, `icon.svg`: make it installable.
 - `sw.js`: keeps the app working offline (it only stores the app's own files, never your data).
