@@ -79,16 +79,28 @@ async function loadHuman() {
 // ---------------------------------------------------------------- the pet: a realistic house cat or dog, chosen to look like yours
 const PET_H = { "labrador-retriever-dog": 0.62, "golden-retriever-dog": 0.62, "border-collie-dog": 0.56, "french-bulldog": 0.4 };
 const pet = new THREE.Group(); scene.add(pet);
-let petKey = null, petModel = null;
+let petKey = null, petModel = null, petOpts = {};
+// your own fur colour: keeps stripes, shading and white patches, changes the coloured fur
+const furColor = { value: new THREE.Color(0xd9a066) }, furAmt = { value: 0 };
+function tintable(mat) {
+  const m = mat.clone();
+  if (m.map) m.onBeforeCompile = (sh) => { sh.uniforms.uFur = furColor; sh.uniforms.uFurAmt = furAmt; sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform vec3 uFur; uniform float uFurAmt;").replace("#include <map_fragment>", `#include <map_fragment>
+    { vec3 c = diffuseColor.rgb; float l = dot(c, vec3(.299, .587, .114)), sat = max(max(c.r, c.g), c.b) - min(min(c.r, c.g), c.b);
+      float lf = max(dot(uFur, vec3(.299, .587, .114)), .05);
+      vec3 t = clamp(uFur * (mix(l, lf, 0.55) / lf), 0.0, 1.0); // lifted toward the chosen colour, stripes still darker
+      float white = smoothstep(0.55, 0.8, l) * (1.0 - smoothstep(0.04, 0.14, sat));
+      diffuseColor.rgb = mix(c, t, uFurAmt * (1.0 - white)); }`); };
+  return m;
+}
 const petCache = new Map(), petMeshes = [];
 async function loadPet(k) {
   if (!petCache.has(k)) petCache.set(k, loader.loadAsync(`models/pets/${k}.glb`).then((g) => g.scene));
   const src = await petCache.get(k); if (petKey !== k) return;
   if (petModel) pet.remove(petModel);
-  const m = src.clone(true), h = PET_H[k] || 0.46; m.updateMatrixWorld(true);
+  const m = src.clone(true), h = petOpts.h || PET_H[k] || 0.46; m.updateMatrixWorld(true);
   const bb = new THREE.Box3().setFromObject(m, true), s = h / (bb.max.y - bb.min.y);
   m.scale.setScalar(s); m.position.set(-(bb.min.x + bb.max.x) / 2 * s, -bb.min.y * s, -(bb.min.z + bb.max.z) / 2 * s);
-  petMeshes.length = 0; m.traverse((o) => { if (o.isMesh) { o.frustumCulled = false; petMeshes.push(o); } });
+  petMeshes.length = 0; m.traverse((o) => { if (o.isMesh) { o.frustumCulled = false; o.material = tintable(o.material); petMeshes.push(o); } });
   petModel = m; pet.add(m); pet.userData.top = h; pet.userData.h = h;
 }
 
@@ -170,7 +182,12 @@ window.Body3D = {
   // put the canvas into a slot: mode is "home", "body", "pet" or "tv"
   mount(el, m) { if (canvas.parentNode !== el) el.appendChild(canvas); slot = el; if (m !== mode) { mode = m; yaw = m === "body" ? 0 : 0.3; } place(); layout(); },
   setHeat(h) { const s = JSON.stringify(h); if (s === JSON.stringify(heat)) return; heat = { ...h }; paintPalettes(); },
-  setPet(k) { if (k === petKey) return; petKey = k; if (!k) { if (petModel) pet.remove(petModel); petModel = null; place(); return; } loadPet(k).then(place); },
+  // o: { h: height in metres (a kitten is smaller), fur: "#rrggbb" or empty }
+  setPet(k, o = {}) {
+    if (o.fur) furColor.value.set(o.fur); furAmt.value = o.fur ? 0.9 : 0;
+    const same = k === petKey && (o.h || 0) === (petOpts.h || 0); petOpts = o; if (same) return; petKey = k;
+    if (!k) { if (petModel) pet.remove(petModel); petModel = null; place(); return; } loadPet(k).then(place);
+  },
   spin() { spinTo = yaw + Math.PI; idle = 0; },
   setAmbient(c) { backGlow.material.color.set(c); },
   onAnchors: null,
