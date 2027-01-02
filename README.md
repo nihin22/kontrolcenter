@@ -1,6 +1,10 @@
 # Mit kontrolcenter
 
-A personal life tracker in Danish that looks like a glowing blue sci-fi control room. Log weight, workouts, sleep, water, mood, tasks, habits, your own counters and countdowns, by tapping or by typing a sentence (for example "trænet bryst 45 min" or "husk at ringe til tandlægen i morgen"), and see statistics over time. A body figure lights up where you have trained. There is also a 16:9 TV mode.
+A personal life tracker in Danish that looks like a glowing blue sci-fi control room. Log weight, workouts, sleep, water, mood, tasks, habits, your own counters and countdowns, by tapping or by typing a sentence (for example "trænet bryst 45 min" or "husk at ringe til tandlægen i morgen"), and see statistics over time. There is also a 16:9 TV mode.
+
+- **3D body:** a holographic figure on the front page that you can drag to turn all the way round. The muscle groups you trained in the last days glow amber; tap a muscle to see when you last trained it.
+- **Life areas (Liv):** areas such as education, career, sport or a hobby, each with projects and their tasks and a progress percentage. An area can instead be a wishlist with prices (for example clothes), showing what is left to buy.
+- **Pets:** a dog or a cat with today's care (meals, walks, litter box, play) and reminders for deworming, flea treatment, vaccination and vet visits, plus a weight curve.
 
 ## Your data stays on your phone
 
@@ -21,8 +25,11 @@ Because the data lives on the device:
 
 Note: on iPhone the app on the home screen has its own storage, separate from Safari, so log from the home screen icon.
 
+The app also says this inside itself: a line at the bottom of every page ("Dine data bliver på denne enhed. Intet indsamles.") opens a short privacy statement. The only things fetched from the internet are the fonts (Google Fonts) and the 3D engine (three.js from unpkg.com); those services see an IP address like any website visit, but none of your data.
+
 ## Files
 
-- `index.html`: the whole app.
+- `index.html`: the app.
+- `body3d.js`: the 3D body (three.js).
 - `manifest.webmanifest`, `icon*.png`, `icon.svg`: make it installable.
 - `sw.js`: keeps the app working offline (it only stores the app's own files, never your data).
